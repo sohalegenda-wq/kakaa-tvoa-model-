@@ -112,7 +112,7 @@ export function renderHome(state) {
               <div style="font-size:1.1rem; font-weight:800;">${esc(topScorer.name)}</div>
               <div style="font-size:0.84rem; color:var(--text-muted);">${esc(topScorerClub.name)} • ${topScorer.pos} • Рейтинг ${topScorer.rating}</div>
             </div>
-            <span class="badge badge-amber" style="font-size:0.95rem;">⚽ ${topScorer.stats.goals}</span>
+            <span class="badge badge-amber" style="font-size:0.95rem;">${topScorer.stats.goals} голов</span>
           </div>
           <div style="font-size:0.82rem; color:var(--text-muted);">Матчи: ${topScorer.stats.matches} • Ассисты: ${topScorer.stats.assists}</div>
           <div class="row">
@@ -601,7 +601,7 @@ export function renderMatchDetail(state, matchId) {
             </div>
             <div class="card-muted"><strong>${esc(h.name)}:</strong> ${esc(getTacticLabel(h.tactic))}</div>
             <div class="card-muted"><strong>${esc(a.name)}:</strong> ${esc(getTacticLabel(a.tactic))}</div>
-            <button class="btn btn-primary" data-sim-match="${m.id}">▶ Симулировать этот матч</button>
+            <button class="btn btn-primary" data-sim-match="${m.id}">Симулировать матч</button>
           </div>
         </div>
 
@@ -672,7 +672,7 @@ export function renderMatchDetail(state, matchId) {
           })()}
 
           <div class="card-muted">
-            <div style="font-weight:700; margin-bottom:4px;">🤖 Короткий репортаж ИИ</div>
+            <div style="font-weight:700; margin-bottom:4px;">Отчёт о матче</div>
             <p style="font-size:0.86rem; color:var(--text-muted);">${esc(m.aiReport)}</p>
           </div>
         </div>
@@ -792,11 +792,11 @@ export function renderStats(state) {
     <div class="grid grid-2" style="margin-bottom:16px;">
       <div class="card">
         <div class="section-title">Топ-бомбардиры</div>
-        <div class="stack">${renderPlayerList(topScorers, (p) => `⚽ ${p.stats.goals}`)}</div>
+        <div class="stack">${renderPlayerList(topScorers, (p) => `${p.stats.goals} г.`)}</div>
       </div>
       <div class="card">
         <div class="section-title">Топ-ассистенты</div>
-        <div class="stack">${renderPlayerList(topAssists, (p) => `🎯 ${p.stats.assists}`)}</div>
+        <div class="stack">${renderPlayerList(topAssists, (p) => `${p.stats.assists} п.`)}</div>
       </div>
       <div class="card">
         <div class="section-title">Лучшие по рейтингу</div>
