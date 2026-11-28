@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лига Про — Футбольный симулятор и таблица</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Мобильная шапка -->
+    <header class="mobile-header">
+      <button class="icon-btn" id="menu-toggle" aria-label="Открыть меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="#home" class="brand-compact">
+        <span class="brand-badge">ЛП</span>
+        <span class="brand-name">ЛИГА ПРО</span>
+      </a>
+      <a href="#coach" class="btn btn-sm btn-primary">Тренер</a>
+    </header>
+
+    <!-- Сайдбар навигации -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a href="#home" class="brand">
+          <div class="brand-logo">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2L28 7V16C28 23.5 22.8 28.8 16 30.5C9.2 28.8 4 23.5 4 16V7L16 2Z" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="2"/>
+              <circle cx="16" cy="15" r="5" stroke="#10b981" stroke-width="2"/>
+              <path d="M16 10V6M16 24V20M11 15H7M25 15H21" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">ЛИГА ПРО</div>
+            <div class="brand-sub">Сезон 2026/27</div>
+          </div>
+        </a>
+        <button class="icon-btn mobile-close" id="menu-close" aria-label="Закрыть меню">✕</button>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <div class="nav-group-label">Основное</div>
+        <a href="#home" class="nav-item" data-route="home">🏠 Главная</a>
+        <a href="#clubs" class="nav-item" data-route="clubs">🛡️ Клубы</a>
+        <a href="#players" class="nav-item" data-route="players">⚽ Игроки</a>
+        <a href="#matches" class="nav-item" data-route="matches">📅 Матчи</a>
+        <a href="#table" class="nav-item" data-route="table">🏆 Таблица</a>
+        <a href="#stats" class="nav-item" data-route="stats">📊 Статистика</a>
+        <a href="#coach" class="nav-item" data-route="coach">📋 Профиль тренера</a>
+
+        <div class="nav-group-label">Служебное</div>
+        <a href="#rules" class="nav-item" data-route="rules">📜 Правила</a>
+        <a href="#tactics" class="nav-item" data-route="tactics">🎯 Тактики</a>
+        <a href="#ai" class="nav-item" data-route="ai">🤖 ИИ-контент</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="round-pill" id="sidebar-round-info">Тур 4 • Дедлайн: 20:00</div>
+        <button class="btn btn-ghost btn-sm btn-block" id="reset-season-btn" title="Сбросить прогресс к началу сезона">
+          ↺ Сбросить сезон
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+      <div id="app" class="page-container"></div>
+    </main>
+  </div>
+
+  <!-- Уведомления -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
