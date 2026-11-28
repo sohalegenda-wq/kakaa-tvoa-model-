@@ -53,6 +53,7 @@ const sidebarEl = document.getElementById('sidebar');
 const backdropEl = document.getElementById('sidebar-backdrop');
 const menuToggleBtn = document.getElementById('menu-toggle');
 const menuCloseBtn = document.getElementById('menu-close');
+const mobileMoreBtn = document.getElementById('mobile-more-btn');
 const resetSeasonBtn = document.getElementById('reset-season-btn');
 const roundInfoEl = document.getElementById('sidebar-round-info');
 const toastContainer = document.getElementById('toast-container');
@@ -78,6 +79,7 @@ function openMobileMenu() {
 }
 
 menuToggleBtn?.addEventListener('click', openMobileMenu);
+mobileMoreBtn?.addEventListener('click', openMobileMenu);
 menuCloseBtn?.addEventListener('click', closeMobileMenu);
 backdropEl?.addEventListener('click', closeMobileMenu);
 
@@ -117,6 +119,9 @@ function getNavRoute(route) {
 function updateSidebar(activeRoute) {
   const navKey = getNavRoute(activeRoute);
   document.querySelectorAll('#nav-list .nav-item').forEach((el) => {
+    el.classList.toggle('active', el.dataset.route === navKey);
+  });
+  document.querySelectorAll('#mobile-tabbar .tab-item[data-route]').forEach((el) => {
     el.classList.toggle('active', el.dataset.route === navKey);
   });
   if (roundInfoEl) {

@@ -893,10 +893,10 @@ export function renderCoach(state, query) {
     </div>
 
     <!-- ЭКРАН ТРЕНЕРА: всё в одном экране -->
-    <div class="card" style="margin-bottom:16px; border-color: rgba(16,185,129,0.4);">
+    <div class="card coach-panel" style="margin-bottom:16px;">
       <div class="section-title">
-        <span>⚡ Экран управления тактикой (всё в одном месте)</span>
-        <span class="badge badge-green">Стартовый состав: ${club.tactic.lineupIds.length}/11</span>
+        <span>Тактика и состав</span>
+        <span class="badge badge-green">Старт: ${club.tactic.lineupIds.length}/11</span>
       </div>
 
       ${!validation.valid ? `
@@ -908,7 +908,7 @@ export function renderCoach(state, query) {
         </div>
       ` : `
         <div class="alert alert-success" style="margin-bottom:12px;">
-          ✓ Тактика и состав корректны и готовы к туру.
+          Тактика и состав корректны и готовы к туру.
         </div>
       `}
 
@@ -947,24 +947,26 @@ export function renderCoach(state, query) {
       </div>
 
       <div style="margin-bottom:14px;">
-        <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600; margin-bottom:6px;">
-          Состав из 18 игроков (нажмите, чтобы включить/исключить из стартовых 11):
+        <div class="field-label-sm">
+          Состав из 18 игроков (нажмите, чтобы включить или убрать из основы):
         </div>
-        <div class="chip-group" id="tactic-lineup">
+        <div class="squad-grid" id="tactic-lineup">
           ${squad.map((p) => {
             const inLineup = club.tactic.lineupIds.includes(p.id);
             return `
-              <button type="button" class="chip-btn ${inLineup ? 'selected' : ''}" data-player-id="${p.id}">
-                ${p.pos} ${esc(p.name)} (${p.rating})
+              <button type="button" class="squad-player-btn ${inLineup ? 'selected' : ''}" data-player-id="${p.id}">
+                <span class="pos-tag pos-${p.pos}">${p.pos}</span>
+                <span class="squad-player-name">${esc(p.name)}</span>
+                <span class="squad-player-rat">${p.rating}</span>
               </button>`;
           }).join('')}
         </div>
       </div>
 
-      <div class="row">
-        <button type="button" class="btn btn-primary" id="save-tactic-btn">💾 Сохранить тактику</button>
-        ${nextMatch ? `<button type="button" class="btn btn-amber" data-sim-match="${nextMatch.id}">▶ Сыграть матч (${club.short})</button>` : ''}
-        <button type="button" class="btn btn-secondary" id="play-round-btn">🏆 Сыграть тур ${state.currentRound} (все 10 матчей)</button>
+      <div class="coach-actions">
+        <button type="button" class="btn btn-primary" id="save-tactic-btn">Сохранить тактику</button>
+        ${nextMatch ? `<button type="button" class="btn btn-amber" data-sim-match="${nextMatch.id}">Сыграть матч (${club.short})</button>` : ''}
+        <button type="button" class="btn btn-secondary" id="play-round-btn">Сыграть тур ${state.currentRound} (10 матчей)</button>
       </div>
     </div>
 
@@ -972,7 +974,7 @@ export function renderCoach(state, query) {
       <div class="card stack">
         <div class="section-title">Достижения, тактики и история матчей</div>
         <div class="row">
-          ${club.achievements.map((a) => `<span class="badge badge-amber">🏅 ${esc(a)}</span>`).join('')}
+          ${club.achievements.map((a) => `<span class="badge badge-amber">${esc(a)}</span>`).join('')}
         </div>
         <div class="card-muted" style="font-size:0.84rem;">
           <strong>Последние тактики:</strong> ${club.tacticHistory.slice(-3).map(esc).join(' → ')}
@@ -992,7 +994,7 @@ export function renderCoach(state, query) {
 
       <div class="card stack">
         <div class="section-title">
-          <span>📲 Текст для Telegram (итоги тура)</span>
+          <span>Текст для Telegram (итоги тура)</span>
           <button type="button" class="btn btn-sm btn-primary" id="copy-tg-btn">Скопировать</button>
         </div>
         <div class="tg-box" id="tg-export-text">${esc(tgText)}</div>
